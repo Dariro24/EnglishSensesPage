@@ -1,5 +1,6 @@
 node_modules/
 dist/
+media-backups/
 .astro/
 .vscode/*.log
 AGENTS.md

@@ -1,0 +1,17 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import EnglishChallenge from "../components/EnglishChallenge.astro";
+import challenge from "../config/pages/nail-english-challenge.json";
+
+---
+
+<MainLayout
+  title={challenge.seo.title}
+  description={challenge.seo.description}
+  canonicalPath={challenge.seo.canonicalPath}
+  showHeader={false}
+  showFooter={false}
+  showFloatingWhatsApp={false}
+>
+  <EnglishChallenge config={challenge} />
+</MainLayout>

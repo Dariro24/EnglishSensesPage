@@ -1,0 +1,161 @@
+---
+import "../styles/english-challenge.css";
+
+interface Option {
+  id: string;
+  label: string;
+}
+
+interface Question {
+  id: string;
+  type: "image" | "audio";
+  prompt: string;
+  image?: { src: string | null; alt: string; width: number; height: number };
+  audio?: { src: string | null; mimeType: string };
+  options: Option[];
+  correctOptionId: string;
+  explanation: string;
+}
+
+interface ChallengeConfig {
+  id: string;
+  title: string;
+  welcome: {
+    title: { text: string; highlight: boolean }[];
+    question: { text: string; highlight: boolean }[];
+    description: string;
+    buttonLabel: string;
+    footerText: string;
+    graphic: { src: string | null; alt: string; width: number; height: number };
+  };
+  labels: Record<string, string>;
+  completion: {
+    performanceLevels: {
+      id: string;
+      minimumPercent: number;
+      theme: string;
+      title: string;
+      subtitle: string;
+    }[];
+    graphics: {
+      bow: { src: string | null; alt: string; width: number; height: number };
+      mascot: { src: string | null; alt: string; width: number; height: number };
+    };
+    text: string;
+    message: string;
+    buttonLabel: string;
+    footerText: string;
+  };
+  couponDestination: { href: string; queryParams: Record<string, string> };
+  questions: Question[];
+}
+
+const { config } = Astro.props as { config: ChallengeConfig };
+const total = config.questions.length;
+const couponUrl = new URL(config.couponDestination.href, Astro.site ?? Astro.url);
+for (const [key, value] of Object.entries(config.couponDestination.queryParams)) {
+  couponUrl.searchParams.set(key, value);
+}
+---
+
+<section
+  class="english-challenge"
+  data-english-challenge
+  data-config={JSON.stringify(config)}
+  data-coupon-url={couponUrl.pathname + couponUrl.search}
+  aria-label={config.title}
+>
+  <section class="challenge-screen challenge-welcome" data-screen="welcome" aria-labelledby="challenge-welcome-title">
+    <div class="challenge-welcome__content">
+      <h1 id="challenge-welcome-title">
+        {config.welcome.title.map((part) => (
+          <span class:list={[part.highlight && "is-highlight"]}>{part.text}</span>
+        ))}
+      </h1>
+      <div class="challenge-welcome__visual">
+        {config.welcome.graphic.src ? (
+          <img src={config.welcome.graphic.src} alt={config.welcome.graphic.alt} width={config.welcome.graphic.width} height={config.welcome.graphic.height} loading="eager" fetchpriority="high" decoding="async" />
+        ) : (
+          <div class="challenge-nail-placeholder" role="img" aria-label={config.welcome.graphic.alt}><span>NAIL<br />ART</span><i></i><i></i><i></i></div>
+        )}
+      </div>
+      <p class="challenge-welcome__question">
+        {config.welcome.question.map((part) => (
+          <span class:list={[part.highlight && "is-highlight"]}>{part.text}</span>
+        ))}
+      </p>
+      <p class="challenge-welcome__description">{config.welcome.description.replace("5", String(total))}</p>
+      <button class="challenge-button challenge-button--play" type="button" data-start>
+        {config.welcome.buttonLabel}<span aria-hidden="true">→</span>
+      </button>
+      <p class="challenge-welcome__footer">{config.welcome.footerText}</p>
+    </div>
+  </section>
+
+  <section class="challenge-screen challenge-question" data-screen="question" aria-labelledby="challenge-question-title" hidden>
+    <div class="challenge-question__shell">
+      <header class="challenge-progress">
+        <span class="challenge-progress__name">{config.title}</span>
+        <span class="challenge-progress__count" data-counter aria-live="polite">01/{String(total).padStart(2, "0")}</span>
+        <div class="challenge-progress__segments" role="progressbar" aria-label={config.labels.progress} aria-valuemin="0" aria-valuemax={total} aria-valuenow="0" data-progress>
+          {config.questions.map((question) => <span data-progress-segment={question.id}></span>)}
+        </div>
+      </header>
+      <div class="challenge-question__body">
+        <div class="challenge-question__media" data-media></div>
+        <div class="challenge-question__content">
+          <h1 id="challenge-question-title" data-prompt tabindex="-1"></h1>
+          <div class="challenge-audio" data-audio-container hidden>
+            <div data-audio-player></div>
+            <p id="challenge-audio-status" class="challenge-audio__status" data-audio-status aria-live="polite"></p>
+            <p class="challenge-audio__unavailable" data-audio-unavailable>{config.labels.audioUnavailable}</p>
+          </div>
+          <div class="challenge-options" data-options role="group" aria-labelledby="challenge-question-title"></div>
+          <div class="challenge-response" data-response>
+            <p class="challenge-response__instruction" data-select-instruction>{config.labels.selectAnswer}</p>
+            <div class="challenge-feedback" data-feedback aria-live="polite" aria-atomic="true" hidden></div>
+          </div>
+          <button class="challenge-button challenge-button--next" type="button" data-next hidden>{config.labels.nextQuestion}<span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="challenge-screen challenge-completion" data-screen="completion" data-theme="low" aria-labelledby="challenge-completion-title" hidden>
+    <div class="challenge-confetti" aria-hidden="true">
+      {Array.from({ length: 36 }, (_, index) => <span data-confetti-piece={index + 1} style={`--confetti-delay: ${-index * 0.43}s`}></span>)}
+      <canvas data-celebration-canvas></canvas>
+    </div>
+    <div class="challenge-completion__content">
+      <div class="challenge-completion__spark" aria-hidden="true">✦</div>
+      <h1 id="challenge-completion-title" data-completion-title></h1>
+      <p class="challenge-completion__subtitle" data-completion-subtitle></p>
+      <p class="challenge-completion__text">{config.completion.text}</p>
+      <p class="challenge-completion__message">{config.completion.message}</p>
+      <div class="challenge-completion__bow" role="img" aria-label={config.completion.graphics.bow.alt}>
+        {config.completion.graphics.bow.src ? (
+          <img src={config.completion.graphics.bow.src} alt={config.completion.graphics.bow.alt} width={config.completion.graphics.bow.width} height={config.completion.graphics.bow.height} loading="lazy" decoding="async" />
+        ) : (
+          <span class="challenge-bow-placeholder" aria-hidden="true"><i></i><i></i><i></i></span>
+        )}
+      </div>
+      <div class="challenge-completion__lower">
+        <div class="challenge-completion__actions">
+          <a class="challenge-button challenge-button--coupon" href={couponUrl.pathname + couponUrl.search} data-coupon-link>
+            {config.completion.buttonLabel}<span aria-hidden="true">→</span>
+          </a>
+          <p class="challenge-completion__footer">{config.completion.footerText}</p>
+        </div>
+        <div class="challenge-completion__mascot" role="img" aria-label={config.completion.graphics.mascot.alt}>
+          {config.completion.graphics.mascot.src ? (
+            <img src={config.completion.graphics.mascot.src} alt={config.completion.graphics.mascot.alt} width={config.completion.graphics.mascot.width} height={config.completion.graphics.mascot.height} loading="lazy" decoding="async" />
+          ) : (
+            <span class="challenge-mascot-placeholder" aria-hidden="true">ES</span>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<script src="../scripts/english-challenge.ts"></script>

@@ -1,0 +1,156 @@
+{
+  "id": "nail-english-challenge",
+  "title": "NAIL ENGLISH CHALLENGE",
+  "seo": {
+    "title": "Nail English Challenge | English Senses",
+    "description": "Responde cinco preguntas sobre uñas en inglés y desbloquea una sorpresa especial.",
+    "canonicalPath": "/nail-english-challenge"
+  },
+  "welcome": {
+    "title": [
+      { "text": "NAIL ENGLISH", "highlight": false },
+      { "text": "CHALLENGE", "highlight": true }
+    ],
+    "question": [
+      { "text": "¿Cuánto inglés ", "highlight": false },
+      { "text": "en tus uñas?", "highlight": true }
+    ],
+    "description": "Responde 5 preguntas y desbloquea una sorpresa especial.",
+    "buttonLabel": "LET'S PLAY!",
+    "footerText": "El inglés no solo se aprende. Se vive.",
+    "graphic": {
+      "src": "/media/challenges/nail/cover.webp",
+      "alt": "Mascota de English Senses con uñas decoradas",
+      "width": 733,
+      "height": 642
+    }
+  },
+  "labels": {
+    "nextQuestion": "Siguiente pregunta",
+    "correct": "¡Correcto!",
+    "incorrect": "¡Incorrecto!",
+    "correctAnswer": "Respuesta correcta",
+    "audioPrompt": "Toca para escuchar.",
+    "audioUnavailable": "Audio pendiente de cargar",
+    "audioPlaying": "Reproduciendo audio",
+    "audioPause": "Pausar audio",
+    "audioError": "No se pudo reproducir el audio. Intenta nuevamente.",
+    "selectAnswer": "Selecciona una respuesta.",
+    "progress": "Progreso del reto"
+  },
+  "completion": {
+    "performanceLevels": [
+      {
+        "id": "excellent",
+        "minimumPercent": 100,
+        "theme": "excellent",
+        "title": "YOU DID IT!",
+        "subtitle": "¡Excelente trabajo!"
+      },
+      {
+        "id": "intermediate",
+        "minimumPercent": 60,
+        "theme": "intermediate",
+        "title": "WELL DONE!",
+        "subtitle": "¡Vas por buen camino!"
+      },
+      {
+        "id": "low",
+        "minimumPercent": 0,
+        "theme": "low",
+        "title": "KEEP GOING!",
+        "subtitle": "¡Sigue aprendiendo!"
+      }
+    ],
+    "graphics": {
+      "bow": {
+        "src": "/media/challenges/nail/ribbon.webp",
+        "alt": "Lazo decorativo de celebración",
+        "width": 1149,
+        "height": 448
+      },
+      "mascot": {
+        "src": "/media/challenges/nail/completion.webp",
+        "alt": "Mascota institucional de English Senses",
+        "width": 468,
+        "height": 581
+      }
+    },
+    "text": "¡Completaste el Nail English Challenge!",
+    "message": "Tu sorpresa especial te espera.",
+    "buttonLabel": "Elegir mi cupón",
+    "footerText": "¡Sabes más inglés del que imaginas!"
+  },
+  "couponDestination": {
+    "href": "/promociones",
+    "queryParams": {}
+  },
+  "questions": [
+    {
+      "id": "nail-tone",
+      "type": "image",
+      "prompt": "¿Cómo se llama este tono en inglés?",
+      "image": { "src": "/media/challenges/nail/question-01.webp", "alt": "Manicura en un tono natural claro", "width": 985, "height": 531 },
+      "options": [
+        { "id": "glitter", "label": "Glitter" },
+        { "id": "nude", "label": "Nude" },
+        { "id": "neon", "label": "Neon" }
+      ],
+      "correctOptionId": "nude",
+      "explanation": "Nude hace referencia a tonos similares a los de la piel."
+    },
+    {
+      "id": "glitter-meaning",
+      "type": "audio",
+      "prompt": "¿Qué significa la palabra que acabas de escuchar?",
+      "image": { "src": "/media/challenges/nail/question-02.webp", "alt": "Ilustración azul con un icono de audio que invita a escuchar", "width": 1000, "height": 474 },
+      "audio": { "src": "/media/challenges/nail/question-02.m4a", "mimeType": "audio/mp4" },
+      "options": [
+        { "id": "sparkles", "label": "Brillo / Brillantina" },
+        { "id": "sparkly-polish", "label": "Esmalte con brillo" },
+        { "id": "file", "label": "Lima" }
+      ],
+      "correctOptionId": "sparkles",
+      "explanation": "Glitter significa brillo o brillantina."
+    },
+    {
+      "id": "top-coat",
+      "type": "image",
+      "prompt": "¿Para qué se utiliza el Top Coat en las uñas?",
+      "image": { "src": "/media/challenges/nail/question-03.webp", "alt": "Manicura mientras se aplica una capa final transparente", "width": 977, "height": 556 },
+      "options": [
+        { "id": "remove-polish", "label": "Para retirar el esmalte." },
+        { "id": "seal-polish", "label": "Para sellar y proteger el esmaltado." },
+        { "id": "prepare-nail", "label": "Para preparar la uña antes de pintarla." }
+      ],
+      "correctOptionId": "seal-polish",
+      "explanation": "El Top Coat es una capa final que ayuda a proteger el esmaltado y mejorar su acabado."
+    },
+    {
+      "id": "cuticle-translation",
+      "type": "image",
+      "prompt": "¿Cómo se dice “cutícula” en inglés?",
+      "image": { "src": "/media/challenges/nail/question-04.webp", "alt": "Primer plano de una herramienta para el cuidado de las uñas", "width": 973, "height": 550 },
+      "options": [
+        { "id": "cuticle", "label": "Cuticle" },
+        { "id": "cuticle-remover", "label": "Cuticle remover" },
+        { "id": "cuticle-oil", "label": "Cuticle oil" }
+      ],
+      "correctOptionId": "cuticle",
+      "explanation": "Cuticle significa cutícula."
+    },
+    {
+      "id": "soft-gel",
+      "type": "image",
+      "prompt": "¿Qué son las uñas Soft Gel?",
+      "image": { "src": "/media/challenges/nail/question-05.webp", "alt": "Procedimiento de colocación de una extensión sobre una uña", "width": 951, "height": 676 },
+      "options": [
+        { "id": "acrylic", "label": "Uñas esculpidas en acrílico." },
+        { "id": "gel-extensions", "label": "Extensiones prefabricadas de gel flexible." },
+        { "id": "natural-polish", "label": "Uñas naturales con esmalte tradicional." }
+      ],
+      "correctOptionId": "gel-extensions",
+      "explanation": "Las uñas Soft Gel utilizan extensiones prefabricadas de gel flexible."
+    }
+  ]
+}
