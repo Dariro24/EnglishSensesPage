@@ -128,10 +128,12 @@ for (const [key, value] of Object.entries(config.couponDestination.queryParams))
     </div>
     <div class="challenge-completion__content">
       <div class="challenge-completion__spark" aria-hidden="true">✦</div>
-      <h1 id="challenge-completion-title" data-completion-title></h1>
-      <p class="challenge-completion__subtitle" data-completion-subtitle></p>
-      <p class="challenge-completion__text">{config.completion.text}</p>
-      <p class="challenge-completion__message">{config.completion.message}</p>
+      <div class="challenge-completion__heading">
+        <h1 id="challenge-completion-title" data-completion-title></h1>
+        <p class="challenge-completion__subtitle" data-completion-subtitle></p>
+        <p class="challenge-completion__text">{config.completion.text}</p>
+        <p class="challenge-completion__message">{config.completion.message}</p>
+      </div>
       <div class="challenge-completion__bow" role="img" aria-label={config.completion.graphics.bow.alt}>
         {config.completion.graphics.bow.src ? (
           <img src={config.completion.graphics.bow.src} alt={config.completion.graphics.bow.alt} width={config.completion.graphics.bow.width} height={config.completion.graphics.bow.height} loading="lazy" decoding="async" />

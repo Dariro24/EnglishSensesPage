@@ -21,8 +21,8 @@
     "graphic": {
       "src": "/media/challenges/nail/cover.webp",
       "alt": "Mascota de English Senses con uñas decoradas",
-      "width": 733,
-      "height": 642
+      "width": 762,
+      "height": 662
     }
   },
   "labels": {
@@ -72,8 +72,8 @@
       "mascot": {
         "src": "/media/challenges/nail/completion.webp",
         "alt": "Mascota institucional de English Senses",
-        "width": 468,
-        "height": 581
+        "width": 628,
+        "height": 628
       }
     },
     "text": "¡Completaste el Nail English Challenge!",

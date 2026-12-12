@@ -431,6 +431,7 @@ document.querySelectorAll<HTMLElement>("[data-english-challenge]").forEach((root
     if (completionTitle && level) completionTitle.textContent = level.title;
     if (completionSubtitle && level) completionSubtitle.textContent = level.subtitle;
     showScreen("completion");
+    completion?.scrollIntoView({ block: "start", behavior: "instant" });
     startCelebration();
     root.querySelector<HTMLElement>("[data-coupon-link]")?.focus({ preventScroll: true });
   };
